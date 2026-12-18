@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12toprvs — Class 12 Maths PYQ Portal</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary: #7c3aed;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --success-solid: #10b981;
+      --danger-bg: #fff1f2;
+      --danger-text: #be123c;
+      --danger-solid: #f43f5e;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --success-bg: #064e3b;
+      --success-text: #6ee7b7;
+      --danger-bg: #4c0519;
+      --danger-text: #fda4af;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    }
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-icon {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-icon:active { transform: scale(0.96); }
+    .btn-home {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #9333ea);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .hero p {
+      font-size: 12.5px;
+      color: #e0e7ff;
+      max-width: 560px;
+    }
+    .stats-row {
+      display: flex;
+      gap: 10px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 72px;
+    }
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      color: #e0e7ff;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Search */
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    /* Chapter Cards */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .chapter-btn {
+      width: 100%;
+      padding: 16px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .chapter-btn:hover { background: var(--surface-alt); }
+    .chapter-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .chapter-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .toggle-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    html.dark .toggle-badge {
+      background: #1e1b4b;
+      color: #a5b4fc;
+    }
+
+    /* Expanded Area */
+    .chapter-body {
+      padding: 14px 16px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .source-btn {
+      flex: 1;
+      min-width: 135px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .source-btn.active-main {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .source-btn.active-suppl {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    /* Sub-category tabs */
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .type-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .type-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Questions */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .year-pill {
+      flex-shrink: 0;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    html.dark .year-pill {
+      background: #1e1b4b;
+      color: #a5b4fc;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 600px) {
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .option-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .option-btn:hover { background: var(--surface-alt); }
+    .option-btn.correct {
+      background: var(--success-solid);
+      color: #fff;
+      border-color: var(--success-solid);
+    }
+    .option-btn.wrong {
+      background: var(--danger-solid);
+      color: #fff;
+      border-color: var(--danger-solid);
+    }
+
+    .fillup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .fillup-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .btn-check {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); color: var(--success-text); }
+    .feedback.bad { background: var(--danger-bg); color: var(--danger-text); }
+
+    .empty-box {
+      padding: 20px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.32s ease-in-out; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 99;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="12toprvs.html" class="brand">
+        <div class="logo-badge">12</div>
+        <div>
+          <div class="brand-title">12toprvs</div>
+          <div class="brand-sub">Maths PYQ Hub (2013–2026)</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" onclick="toggleSound()" class="btn-icon">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Sound ON</span>
+        </button>
+        <button onclick="toggleTheme()" class="btn-icon" aria-label="Toggle Dark Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <a href="12toprvs.html" class="btn-icon btn-home">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-tag">RBSE Class 12 • 100% Offline Ready</span>
+        <h1>Chapter-wise Mathematics PYQs</h1>
+        <p>Latest syllabus ke according sorted! Galat answer select karne par <b>myinstants</b> folder mein se random sound effect bajega.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num" id="statCorrect">0</div>
+          <div class="stat-lbl">Correct</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statWrong">0</div>
+          <div class="stat-lbl">Wrong</div>
+        </div>
+      </div>
+    </section>
+
+    <input
+      id="chapterSearch"
+      type="text"
+      class="search-box"
+      oninput="renderChapters()"
+      placeholder="Search chapter (e.g., Integrals, Matrices, Probability)..."
+    />
+
+    <div id="chapterList" class="chapter-list"></div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <strong>12toprvs — Class 12 Board Exam Prep</strong><br />
+    Saari <code>myinstants.mp3</code> se <code>myinstants (13).mp3</code> audio files isi folder mein save rakhein.
+  </footer>
+
+  <script>
+    const WRONG_SOUND_FILES = [
+      "myinstants.mp3",
+      "myinstants (1).mp3",
+      "myinstants (2).mp3",
+      "myinstants (3).mp3",
+      "myinstants (4).mp3",
+      "myinstants (5).mp3",
+      "myinstants (6).mp3",
+      "myinstants (7).mp3",
+      "myinstants (8).mp3",
+      "myinstants (9).mp3",
+      "myinstants (10).mp3",
+      "myinstants (11).mp3",
+      "myinstants (12).mp3",
+      "myinstants (13).mp3"
+    ];
+
+    let soundEnabled = true;
+    let currentAudio = null;
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("soundLabel").textContent = soundEnabled ? "Sound ON" : "Muted";
+      showToast(soundEnabled ? "Sound effects ON" : "Sound effects Muted");
+    }
+
+    function playRandomWrongSound() {
+      if (!soundEnabled) return;
+      try {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+        const file = WRONG_SOUND_FILES[Math.floor(Math.random() * WRONG_SOUND_FILES.length)];
+        currentAudio = new Audio(file);
+        currentAudio.currentTime = 0;
+        currentAudio.play().catch(err => {
+          console.log("Audio error:", file, err);
+        });
+      } catch (e) {
+        console.log("Audio exception:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      document.getElementById("themeIcon").textContent =
+        document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+    }
+
+    const PYQ_DATA = [
+      {
+        id: 1,
+        title: "Ch 1: Relations and Functions",
+        subtitle: "Types of Relations, One-One, Onto, Composition",
+        main: {
+          mcq: [
+            { q: "If f : R → R be defined as f(x) = x⁴, then the function f is:", year: "2022", options: ["one-one and onto", "many-one onto", "one-one but not onto", "neither one-one nor onto"], ans: 3, exp: "f(-1) = f(1) = 1 (not one-one) and negative reals have no pre-image (not onto)." },
+            { q: "If f : R → R, f(x) = sin x and g : R → R, g(x) = x², then (fog)(x) equals:", year: "2023", options: ["sin x²", "sin x", "sin² x²", "sin² x"], ans: 0, exp: "(fog)(x) = f(g(x)) = f(x²) = sin x²." },
+            { q: "Let R be the relation in {1, 2, 3, 4} given by R = {(1,2), (2,2), (1,1), (4,4), (1,3), (3,3), (3,2)}. Then R is:", year: "2024", options: ["reflexive & symmetric, not transitive", "reflexive & transitive, not symmetric", "symmetric & transitive, not reflexive", "an equivalence relation"], ans: 1, exp: "All (a,a) exist (reflexive), transitive holds, but (1,2)∈R while (2,1)∉R (not symmetric)." },
+            { q: "If f : R → R be given by f(x) = (3 - x³)^(1/3), then fof(x) is equal to:", year: "2026", options: ["x^(1/3)", "x³", "x", "(3 - x³)"], ans: 2, exp: "f(f(x)) = (3 - (3 - x³))^(1/3) = (x³)^(1/3) = x." }
+          ],
+          fillups: [
+            { q: "If f(x) = 27x³ and g(x) = x^(1/3), then gof(x) = ________.", year: "2022", ans: "3x", hint: "g(f(x)) = (27x³)^(1/3)" }
+          ],
+          oneliner: [
+            { q: "Show that the function f : N → N given by f(x) = 2x is not onto.", year: "2022" },
+            { q: "If f : R → R, f(x) = sin x and g(x) = x², find gof(x).", year: "2019" }
+          ],
+          short: [
+            { q: "Prove that the relation R on real numbers R defined as R = {(a, b) : a ≤ b} is reflexive and transitive, but not symmetric.", year: "2016, 2026" },
+            { q: "If f(x) = (4x + 3)/(6x - 4), x ≠ 2/3, show that (fof)(x) = x for all x ≠ 2/3.", year: "2023" },
+            { q: "If f(x) = 2x, g(y) = 3y + 4, h(z) = sin z on N, prove that ho(gof) = (hog)of.", year: "2025" }
+          ],
+          long: [
+            { q: "If R and S are equivalence relations in a set A, then show that R ∩ S is also an equivalence relation.", year: "2013" },
+            { q: "Show that the relation R on Z defined by aRb ⇔ (a - b) is divisible by 3 is an equivalence relation.", year: "2015" }
+          ]
+        },
+        suppl: {
+          mcq: [
+            { q: "Let relation S = {(a, b) : a ≤ b} on real numbers R. Then S is:", year: "2026 (Supp)", options: ["reflexive, symmetric and transitive", "reflexive and transitive, not symmetric", "reflexive and symmetric, not transitive", "neither reflexive nor symmetric nor transitive"], ans: 1, exp: "a ≤ a (reflexive), transitive holds, but 1 ≤ 2 doesn't imply 2 ≤ 1." }
+          ],
+          fillups: [],
+          oneliner: [
+            { q: "If f : R → R, f(x) = x³ + 2, find f⁻¹(-6).", year: "2018 (Supp)" },
+            { q: "If f : R → R, f(x) = x² + 5x + 9, find f⁻¹(9).", year: "2020 (Supp)" }
+          ],
+          short: [
+            { q: "Prove that f : R → R defined by f(x) = 2x + 7 is a one-one function.", year: "2026 (Supp)" },
+            { q: "Show that R = {(a, b) : a ≤ b} on R is reflexive and transitive, not symmetric.", year: "2013 (Supp)" }
+          ],
+          long: [
+            { q: "Show that R on N×N defined by (a,b)R(c,d) ⇔ ad = bc is an equivalence relation.", year: "2017 (Supp)" }
+          ]
+        }
+      },
+      {
+        id: 2,
+        title: "Ch 2: Inverse Trigonometric Functions",
+        subtitle: "Principal Values, Domain, Identities",
+        main: {
+          mcq: [
+            { q: "The value of tan⁻¹(√3) - tan⁻¹(1/√3) is:", year: "2021", options: ["π/6", "π/3", "π/4", "π/2"], ans: 0, exp: "π/3 - π/6 = π/6." },
+            { q: "The value of 2 sin⁻¹(1/2) + cos⁻¹(1/2) is:", year: "2022", options: ["π/2", "2π/3", "3π/2", "5π/6"], ans: 1, exp: "2(π/6) + π/3 = 2π/3." },
+            { q: "The principal value of cosec⁻¹(2) is:", year: "2024", options: ["π/2", "π/3", "π/6", "π"], ans: 2, exp: "cosec(π/6) = 2." },
+            { q: "The principal value of cos⁻¹(-1/2) is:", year: "2025", options: ["2π/3", "π/6", "π/3", "-π/3"], ans: 0, exp: "π - π/3 = 2π/3." },
+            { q: "The principal value of sin⁻¹(1/√2) is:", year: "2026", options: ["π/4", "π/6", "π/3", "π/2"], ans: 0, exp: "sin(π/4) = 1/√2." }
+          ],
+          fillups: [
+            { q: "The principal value of cos⁻¹(-1/√2) is ________.", year: "2022", ans: "3π/4", hint: "π - π/4" },
+            { q: "The domain of sin⁻¹ x is ________.", year: "2024, 2026", ans: "[-1, 1]", hint: "Closed interval -1 to 1" },
+            { q: "The value of sin⁻¹(sin 2π/3) is ________.", year: "2024", ans: "π/3", hint: "sin(2π/3) = sin(π/3)" },
+            { q: "The principal value of sin⁻¹(√3/2) is ________.", year: "2025", ans: "π/3", hint: "sin(60°) = √3/2" }
+          ],
+          oneliner: [
+            { q: "Find the value of tan⁻¹√3 - cot⁻¹(-√3).", year: "2014" },
+            { q: "Find the principal value of sin⁻¹(-1/2).", year: "2023" }
+          ],
+          short: [
+            { q: "Prove that tan⁻¹(1/2) + tan⁻¹(1/3) = π/4.", year: "2025" },
+            { q: "Show that sin⁻¹(2x√(1-x²)) = 2 sin⁻¹ x, -1/√2 ≤ x ≤ 1/√2.", year: "2026" }
+          ],
+          long: [
+            { q: "Show that sin⁻¹(3/5) - sin⁻¹(8/17) = cos⁻¹(84/85).", year: "2023" },
+            { q: "Prove that cos⁻¹(63/65) + 2 tan⁻¹(1/5) = sin⁻¹(3/5).", year: "2019" }
+          ]
+        },
+        suppl: {
+          mcq: [
+            { q: "For |x| < 1, sin(tan⁻¹ x) is equal to:", year: "2026 (Supp)", options: ["x / √(1-x²)", "1 / √(1-x²)", "1 / √(1+x²)", "x / √(1+x²)"], ans: 3, exp: "tan θ = x ⇒ sin θ = x / √(1+x²)." }
+          ],
+          fillups: [
+            { q: "The value of sin{π/6 - sin⁻¹(-1/2)} is ________.", year: "2026 (Supp)", ans: "√3/2", hint: "sin(π/3)" }
+          ],
+          oneliner: [
+            { q: "Find the value of sin⁻¹(√3/2) + sec⁻¹(-2).", year: "2013 (Supp)" }
+          ],
+          short: [
+            { q: "Find the value of cos⁻¹(-1/2) - sin⁻¹(-1/2).", year: "2026 (Supp)" }
+          ],
+          long: [
+            { q: "Solve: cos⁻¹((x²-1)/(x²+1)) + tan⁻¹(2x/(x²-1)) = 2π/3.", year: "2018 (Supp)" }
+          ]
+        }
+      },
+      {
+        id: 3,
+        title: "Ch 3: Matrices",
+        subtitle: "Operations, Transpose, Symmetric & Skew-Symmetric",
+        main: {
+          mcq: [
+            { q: "If A = [[1, 2, 3], [2, 3, 1]] and B = [[3, -1, 3], [-1, 0, 2]], then (2A - B) is:", year: "2024, 2026", options: ["[[1, -5, 2], [5, 6, 0]]", "[[5, 6, 0], [1, -5, 3]]", "[[-1, 5, 3], [5, 6, 0]]", "[[-1, 3, 5], [5, 6, 0]]"], ans: 2, exp: "2A - B element-wise." },
+            { q: "If order of a matrix is m × n, then the number of elements in it is:", year: "2023", options: ["m", "n", "mn", "m - n"], ans: 2, exp: "Total elements = mn." },
+            { q: "A = [a_ij]_(m×n) is a column matrix if:", year: "2025", options: ["m > 1", "m = 1", "n > 1", "n = 1"], ans: 3, exp: "1 column ⇒ n = 1." },
+            { q: "A = [a_ij]_(m×n) is a square matrix if:", year: "2026", options: ["m < n", "m > n", "m = n", "None of these"], ans: 2, exp: "Rows = Columns ⇒ m = n." }
+          ],
+          fillups: [
+            { q: "If x[[2], [3]] + y[[-1], [1]] = [[10], [5]], then (x + y) = ________.", year: "2023", ans: "-1", hint: "x = 3, y = -4" }
+          ],
+          oneliner: [
+            { q: "If A = [[-1], [2]] and B = [[-1, 1]], find BA.", year: "2025" },
+            { q: "Find AB if A = [[1, -2, 3], [-4, 2, 5]] and B = [[2, 3], [4, 5], [2, 1]].", year: "2026" }
+          ],
+          short: [
+            { q: "If X + Y = [[7, 0], [2, 5]] and X - Y = [[3, 0], [0, 3]], find X and Y.", year: "2022" },
+            { q: "If x[[2], [3]] + y[[-1], [1]] = [[10], [5]], find x and y.", year: "2026" }
+          ],
+          long: [
+            { q: "If A = [[1, 2, 2], [2, 1, 2], [2, 2, 1]], prove that A² - 4A - 5I = 0.", year: "2015, 2021" }
+          ]
+        },
+        suppl: {
+          mcq: [
+            { q: "If X + Y = [[5, 2], [0, 9]] and X - Y = [[3, 6], [0, -1]], then X is:", year: "2026 (Supp)", options: ["[[8, 8], [0, 8]]", "[[1, -2], [0, 5]]", "[[4, 4], [0, 4]]", "[[2, -4], [0, 10]]"], ans: 2, exp: "2X = [[8, 8], [0, 8]]" }
+          ],
+          fillups: [],
+          oneliner: [
+            { q: "If [x  -3][[2x], [6]] = 0, find x.", year: "2026 (Supp)" }
+          ],
+          short: [
+            { q: "Find x and y if 2[[1, 3], [0, x]] + [[y, 0], [1, 2]] = [[5, 6], [1, 8]].", year: "2026 (Supp)" }
+          ],
+          long: [
+            { q: "If A = [[cos θ, sin θ], [-sin θ, cos θ]], prove that Aⁿ = [[cos nθ, sin nθ], [-sin nθ, cos nθ]].", year: "2013 (Supp)" }
+          ]
+        }
+      },
+      {
+        id: 4,
+        title: "Ch 4: Determinants",
+        subtitle: "Expansion, Area of Triangle, Adjoint & Inverse",
+        main: {
+          mcq: [
+            { q: "If |[[2, 3], [4, 5]]| = |[[x, 3], [2x, 5]]|, then x is:", year: "2024", options: ["2", "0", "1", "-1"], ans: 0, exp: "-2 = -x ⇒ x = 2." },
+            { q: "If A is a non-singular 3 × 3 matrix, then |adj A| equals:", year: "2025", options: ["|A|²", "|A|³", "|A|", "2|A|"], ans: 0, exp: "|adj A| = |A|^(n-1) = |A|²." }
+          ],
+          fillups: [
+            { q: "If |[[2, 1], [1, 2]]| - k|[[1, 0], [0, 1]]| = 0, then k = ________.", year: "2025", ans: "3", hint: "4 - 1 = 3" }
+          ],
+          oneliner: [
+            { q: "Find the value of |[[cos θ, -sin θ], [sin θ, cos θ]]|.", year: "2024, 2025" }
+          ],
+          short: [
+            { q: "Show that points A(a, b+c), B(b, c+a) and C(c, a+b) are collinear.", year: "2022, 2023" }
+          ],
+          long: [
+            { q: "Solve x + y + 2z = 0, x + 2y - z = 9, x - 3y + 3z = -14 by matrix method.", year: "2019" }
+          ]
+        },
+        suppl: {
+          mcq: [
+            { q: "The value of |[[x+1, x], [x, x-1]]| is:", year: "2026 (Supp)", options: ["-1", "1", "2x² - 1", "2x² + 1"], ans: 0, exp: "(x²-1) - x² = -1." }
+          ],
+          fillups: [
+            { q: "If A = [[5, 2], [4, 2]], then |2A| = ________.", year: "2026 (Supp)", ans: "8", hint: "2² |A|" }
+          ],
+          oneliner: [],
+          short: [],
+          long: []
+        }
+      },
+      {
+        id: 5,
+        title: "Ch 5: Continuity and Differentiability",
+        subtitle: "Continuity, Chain Rule, Implicit, Parametric, 2nd Order",
+        main: {
+          mcq: [
+            { q: "If y = x · log_e x, then d²y/dx² is:", year: "2023", options: ["1/(1+x)", "1/x", "log_e(1+x)", "1 + log_e x"], ans: 1, exp: "y' = 1 + log x ⇒ y'' = 1/x." },
+            { q: "If x² + y² = 2, then dy/dx is:", year: "2025", options: ["(1-2x)/2y", "2y/(1-2x)", "-x/y", "-y/x"], ans: 2, exp: "2x + 2yy' = 0 ⇒ y' = -x/y." }
+          ],
+          fillups: [
+            { q: "The derivative of cos(√x) w.r.t. x is ________.", year: "2023, 2024", ans: "-sin(√x)/(2√x)", hint: "Chain rule" }
+          ],
+          oneliner: [
+            { q: "If y = e^(tan⁻¹ x), find dy/dx.", year: "2025" }
+          ],
+          short: [
+            { q: "If y = sin⁻¹ x, show that (1 - x²) d²y/dx² - x dy/dx = 0.", year: "2026" }
+          ],
+          long: [
+            { q: "If y = (sin⁻¹ x)², show that (1 - x²) d²y/dx² - x dy/dx - 2 = 0.", year: "2016" }
+          ]
+        },
+        suppl: {
+          mcq: [
+            { q: "If y = (2x + 1)², then dy/dx equals:", year: "2026 (Supp)", options: ["4(2x + 1)", "2(2x + 1)", "6(2x + 1)", "(2x + 1)³/6"], ans: 0, exp: "2(2x+1)·2 = 4(2x+1)." }
+          ],
+          fillups: [],
+          oneliner: [],
+          short: [],
+          long: []
+        }
+      },
+      {
+        id: 6,
+        title: "Ch 6: Application of Derivatives",
+        subtitle: "Rate of Change, Increasing/Decreasing, Maxima & Minima",
+        main: {
+          mcq: [
+            { q: "Rate of change of area of a circle w.r.t. radius r at r = 5 cm is:", year: "2026", options: ["12π", "8π", "5π", "10π"], ans: 3, exp: "dA/dr = 2πr = 10π." }
+          ],
+          fillups: [
+            { q: "Total revenue R(x) = 2x² + 25x. Marginal revenue at x = 10 is ________.", year: "2025", ans: "65", hint: "4(10) + 25" }
+          ],
+          oneliner: [],
+          short: [],
+          long: []
+        },
+        suppl: {
+          mcq: [
+            { q: "Rate of change of area of a circle w.r.t. radius r at r = 5 cm is:", year: "2026 (Supp)", options: ["10π", "12π", "8π", "5π"], ans: 0, exp: "2π(5) = 10π." }
+          ],
+          fillups: [],
+          oneliner: [],
+          short: [],
+          long: []
+        }
+      },
+      {
+        id: 7,
+        title: "Ch 7: Integrals",
+        subtitle: "Indefinite & Definite Integrals, Partial Fractions",
+        main: {
+          mcq: [
+            { q: "The value of ∫₀¹ (sin⁻¹ x + cos⁻¹ x) dx is:", year: "2025", options: ["π/2", "π", "π²/4", "π²"], ans: 0, exp: "∫₀¹ (π/2) dx = π/2." },
+            { q: "∫ dx / (sin² x cos² x) equals:", year: "2026", options: ["tan x + sin x + c", "tan x - cot x + c", "tan x cot x + c", "2tan x - cot 2x + c"], ans: 1, exp: "tan x - cot x + c." }
+          ],
+          fillups: [
+            { q: "The value of ∫₀¹ dx / (1 + x²) is ________.", year: "2022", ans: "π/4", hint: "tan⁻¹(1)" }
+          ],
+          oneliner: [],
+          short: [],
+          long: [
+            { q: "Evaluate ∫₀^π (x sin x / (1 + cos² x)) dx.", year: "2014, 2016, 2019" },
+            { q: "Prove that ∫₀^π log(1 + cos x) dx = π log(1/2).", year: "2015, 2018, 2020" }
+          ]
+        },
+        suppl: {
+          mcq: [
+            { q: "∫ (e^(tan⁻¹ x) / (1 + x²)) dx equals:", year: "2026 (Supp)", options: ["2x e^(tan⁻¹ x) + c", "e^(tan⁻¹ x) / 2x + c", "e^(tan⁻¹ x) + c", "-e^(tan⁻¹ x)/(1+x²)² + c"], ans: 2, exp: "t = tan⁻¹ x" }
+          ],
+          fillups: [],
+          oneliner: [],
+          short: [],
+          long: [
+            { q: "Evaluate ∫₀^(π/2) √sin x / (√sin x + √cos x) dx.", year: "2026 (Supp)" }
+          ]
+        }
+      },
+      {
+        id: 8,
+        title: "Ch 8: Application of Integrals",
+        subtitle: "Area Under Simple Curves",
+        main: {
+          mcq: [
+            { q: "Area bounded by curve y² = 4x, y-axis and y = 3 is:", year: "2024, 2026", options: ["2", "9/4", "9/8", "9/2"], ans: 1, exp: "∫₀³ (y²/4) dy = 9/4." }
+          ],
+          fillups: [], oneliner: [], short: [], long: []
+        },
+        suppl: { mcq: [], fillups: [], oneliner: [], short: [], long: [] }
+      },
+      {
+        id: 9,
+        title: "Ch 9: Differential Equations",
+        subtitle: "Order, Degree, Variable Separable, Linear",
+        main: {
+          mcq: [
+            { q: "Order of 2x²(d²y/dx²) - 3(dy/dx) + y = 0 is:", year: "2026", options: ["2", "1", "0", "Not defined"], ans: 0, exp: "Highest derivative is 2nd order." }
+          ],
+          fillups: [
+            { q: "Integrating factor of dy/dx + y = x is ________.", year: "2025", ans: "e^x", hint: "e^(∫ 1 dx)" }
+          ],
+          oneliner: [], short: [],
+          long: [
+            { q: "Solve dy/dx + y cot x = 2x + x² cot x, y(π/2) = 0.", year: "2014, 2016, 2026" }
+          ]
+        },
+        suppl: { mcq: [], fillups: [], oneliner: [], short: [], long: [] }
+      },
+      {
+        id: 10,
+        title: "Ch 10: Vector Algebra",
+        subtitle: "Unit Vector, Dot & Cross Product, Projection",
+        main: {
+          mcq: [
+            { q: "Unit vector in direction of a = i + j + 2k is:", year: "2026", options: ["(i+j+2k)/√5", "(i+j+k)/√6", "(2i+j+k)/√6", "(i+j+2k)/√6"], ans: 3, exp: "|a| = √6." }
+          ],
+          fillups: [], oneliner: [], short: [], long: []
+        },
+        suppl: {
+          mcq: [
+            { q: "If |a·b| = |a × b|, then angle θ is:", year: "2026 (Supp)", options: ["0", "π/4", "π/2", "π"], ans: 1, exp: "tan θ = 1 ⇒ θ = π/4." }
+          ],
+          fillups: [], oneliner: [], short: [], long: []
+        }
+      },
+      {
+        id: 11,
+        title: "Ch 11: Three Dimensional Geometry",
+        subtitle: "Direction Cosines, Equation of Line & Shortest Distance",
+        main: {
+          mcq: [
+            { q: "Direction cosines of y-axis are:", year: "2024", options: ["0, 0, 0", "1, 0, 0", "0, 1, 0", "0, 0, 1"], ans: 2, exp: "Makes 90°, 0°, 90° with axes." }
+          ],
+          fillups: [], oneliner: [], short: [], long: []
+        },
+        suppl: { mcq: [], fillups: [], oneliner: [], short: [], long: [] }
+      },
+      {
+        id: 12,
+        title: "Ch 12: Linear Programming (LPP)",
+        subtitle: "Graphical Method (Maximize / Minimize)",
+        main: {
+          mcq: [], fillups: [], oneliner: [], short: [],
+          long: [
+            { q: "Maximize Z = 4x + y subject to x + y ≤ 50, 3x + y ≤ 90, x, y ≥ 0.", year: "2024, 2026" },
+            { q: "Minimize Z = 200x + 500y subject to x + 2y ≥ 10, 3x + 4y ≤ 24, x, y ≥ 0.", year: "2023, 2026" }
+          ]
+        },
+        suppl: { mcq: [], fillups: [], oneliner: [], short: [], long: [] }
+      },
+      {
+        id: 13,
+        title: "Ch 13: Probability",
+        subtitle: "Conditional Probability, Independent Events, Bayes' Theorem",
+        main: {
+          mcq: [
+            { q: "If A and B are independent with P(A)=0.3, P(B)=0.4, then P(A∪B) is:", year: "2026", options: ["0.58", "0.70", "0.12", "0.10"], ans: 0, exp: "0.3 + 0.4 - 0.12 = 0.58." },
+            { q: "Two cards drawn without replacement from 52 cards. Prob. both black:", year: "2024, 2026", options: ["1/2", "1/12", "25/102", "1/4"], ans: 2, exp: "(26/52)×(25/51) = 25/102." }
+          ],
+          fillups: [], oneliner: [], short: [],
+          long: [
+            { q: "Man speaks truth 2 out of 3 times. Throws a die, reports 6. Prob. it is actually 6.", year: "2019, 2020" }
+          ]
+        },
+        suppl: {
+          mcq: [
+            { q: "If P(A)=7/13, P(B)=9/13, P(A∩B)=4/13, then P(A/B) is:", year: "2026 (Supp)", options: ["4/9", "7/9", "5/9", "4/7"], ans: 0, exp: "P(A∩B)/P(B) = 4/9." }
+          ],
+          fillups: [], oneliner: [], short: [], long: []
+        }
+      }
+    ];
+
+    let activeChapterId = null;
+    let activeSource = {};
+    let activeType = {};
+
+    function toggleChapter(id) {
+      activeChapterId = activeChapterId === id ? null : id;
+      if (!activeSource[id]) activeSource[id] = "main";
+      if (!activeType[id]) activeType[id] = "mcq";
+      renderChapters();
+    }
+
+    function setSource(chId, src) {
+      activeSource[chId] = src;
+      renderChapters();
+    }
+
+    function setType(chId, type) {
+      activeType[chId] = type;
+      renderChapters();
+    }
+
+    function updateStats() {
+      document.getElementById("statCorrect").textContent = correctCount;
+      document.getElementById("statWrong").textContent = wrongCount;
+    }
+
+    function handleMCQClick(btnEl, isCorrect, expText) {
+      const card = btnEl.closest(".q-card");
+      const buttons = card.querySelectorAll(".option-btn");
+      const fb = card.querySelector(".feedback");
+      if (card.dataset.answered === "true") return;
+
+      if (isCorrect) {
+        card.dataset.answered = "true";
+        correctCount++;
+        updateStats();
+        btnEl.classList.add("correct");
+        buttons.forEach(b => b.disabled = true);
+        fb.className = "feedback show ok";
+        fb.innerHTML = `<strong>✅ Sahi Jawab!</strong> ${expText}`;
+      } else {
+        wrongCount++;
+        updateStats();
+        playRandomWrongSound();
+        btnEl.classList.add("wrong", "shake");
+        setTimeout(() => btnEl.classList.remove("shake"), 320);
+        fb.className = "feedback show bad";
+        fb.innerHTML = `<strong>❌ Galat Answer!</strong> Dobara try karein.`;
+      }
+    }
+
+    function checkFillup(btnEl, correctAns, hint) {
+      const card = btnEl.closest(".q-card");
+      const input = card.querySelector("input");
+      const fb = card.querySelector(".feedback");
+      const userVal = input.value.trim().toLowerCase().replace(/\s+/g, "");
+      const targetVal = correctAns.trim().toLowerCase().replace(/\s+/g, "");
+
+      if (!userVal) {
+        showToast("Pehle answer type karein!");
+        return;
+      }
+
+      if (userVal === targetVal) {
+        correctCount++;
+        updateStats();
+        fb.className = "feedback show ok";
+        fb.innerHTML = `<strong>✅ Correct!</strong> Answer: <b>${correctAns}</b>`;
+      } else {
+        wrongCount++;
+        updateStats();
+        playRandomWrongSound();
+        input.classList.add("shake");
+        setTimeout(() => input.classList.remove("shake"), 320);
+        fb.className = "feedback show bad";
+        fb.innerHTML = `<strong>❌ Galat!</strong> Hint: ${hint}`;
+      }
+    }
+
+    function renderQuestions(ch, src, type) {
+      const list = (ch[src] && ch[src][type]) ? ch[src][type] : [];
+      if (!list.length) {
+        return `<div class="empty-box">Is category mein abhi koi question nahi hai. Upar se doosra tab try karein!</div>`;
+      }
+
+      if (type === "mcq") {
+        return list.map((item, i) => `
+          <div class="q-card">
+            <div class="q-head">
+              <div class="q-text">Q${i + 1}. ${item.q}</div>
+              <span class="year-pill">${item.year}</span>
+            </div>
+            <div class="options-grid">
+              ${item.options.map((opt, oi) => `
+                <button class="option-btn" onclick="handleMCQClick(this, ${oi === item.ans}, '${item.exp.replace(/'/g, "\\'")}')">
+                  <b>${String.fromCharCode(65 + oi)})</b> ${opt}
+                </button>
+              `).join("")}
+            </div>
+            <div class="feedback"></div>
+          </div>
+        `).join("");
+      }
+
+      if (type === "fillups") {
+        return list.map((item, i) => `
+          <div class="q-card">
+            <div class="q-head">
+              <div class="q-text">Q${i + 1}. ${item.q}</div>
+              <span class="year-pill">${item.year}</span>
+            </div>
+            <div class="fillup-row">
+              <input class="fillup-input" type="text" placeholder="Type your answer..." />
+              <button class="btn-check" onclick="checkFillup(this, '${item.ans.replace(/'/g, "\\'")}', '${item.hint.replace(/'/g, "\\'")}')">Check</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+        `).join("");
+      }
+
+      return list.map((item, i) => `
+        <div class="q-card">
+          <div class="q-head" style="margin-bottom:0;">
+            <div class="q-text"><b>Q${i + 1}.</b> ${item.q}</div>
+            <span class="year-pill">${item.year}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderChapters() {
+      const q = document.getElementById("chapterSearch").value.trim().toLowerCase();
+      const filtered = PYQ_DATA.filter(ch =>
+        ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q)
+      );
+
+      const types = [
+        { key: "mcq", label: "MCQ" },
+        { key: "fillups", label: "Fill-ups" },
+        { key: "oneliner", label: "One-liner" },
+        { key: "short", label: "Short" },
+        { key: "long", label: "Long" }
+      ];
+
+      document.getElementById("chapterList").innerHTML = filtered.map(ch => {
+        const isOpen = activeChapterId === ch.id;
+        const src = activeSource[ch.id] || "main";
+        const type = activeType[ch.id] || "mcq";
+
+        return `
+          <div class="chapter-card">
+            <button class="chapter-btn" onclick="toggleChapter(${ch.id})">
+              <div>
+                <div class="chapter-title">${ch.title}</div>
+                <div class="chapter-sub">${ch.subtitle}</div>
+              </div>
+              <div class="toggle-badge">${isOpen ? "−" : "+"}</div>
+            </button>
+
+            ${isOpen ? `
+              <div class="chapter-body">
+                <div class="source-row">
+                  <button class="source-btn ${src === 'main' ? 'active-main' : ''}" onclick="setSource(${ch.id}, 'main')">📘 PYQ (Main)</button>
+                  <button class="source-btn ${src === 'suppl' ? 'active-suppl' : ''}" onclick="setSource(${ch.id}, 'suppl')">📙 PYQ (Suppl & Extra)</button>
+                </div>
+
+                <div class="type-row">
+                  ${types.map(t => `
+                    <button class="type-btn ${type === t.key ? 'active' : ''}" onclick="setType(${ch.id}, '${t.key}')">
+                      ${t.label} (${ch[src][t.key].length})
+                    </button>
+                  `).join("")}
+                </div>
+
+                <div class="q-list">
+                  ${renderQuestions(ch, src, type)}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderChapters();
+  </script>
+</body>
+</html>
